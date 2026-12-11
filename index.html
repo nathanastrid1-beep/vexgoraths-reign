@@ -1631,7 +1631,7 @@ function foeScale(){
 
 var NAMES = { rogue:'Nyx the Graveblade', swordsman:'Thalor Ironhelm', warlock:'Malachar the Felbound', mage:'Elyndra the Runeweaver', boss:'Vex’gorath, the Hollow Maw', boss2:'Ashara, the Ember Crown', boss3:'Morrigath, the Pale Tyrant', warrior:'Borin the Ironward', druid:'Sylvara Oakwhisper', paladin:'Aldric Dawnshield', shaman:'Thulak Stormcaller', deathknight:'Draven the Felgrave', priest:'Vespera Nightveil', boss4:'Ghor’zath, the Fel Devourer', witch:'Morvessa Thornhex', hunter:'Kael Emberarrow', boss5:'The Cinder Lord', shapeshifter:'Faela Wildclaw', necromancer:'Orvain the Gravecaller', boss6:'Ossian, the Skeleton Knight', boss7:'Pyraxia, the Lava Spider', boss8:'Thornmaw, the Tree Golem', boss9:'Xal’vorn, the Lich Lord', lich:'Xal’vorn the Lich', ghoul:'Hollis, the Starving Ghoul', joker:'Vane the Wild Card', boss10:'Vex’gorath’s Legioneer', boss11:'Umbraxis, Wing of the Maw', boss12:'Vex\u2019gorath, Unbound', aarakocra:'Kha\u2019zir Nighttalon', othrys:'Gravewarden Othrys', cindervale:'Mother Cindervale', regent:'The Hollow Regent', vaelgor:'Vaelgor, the Drowned Maw', sisterpyre:'Sister Pyre, the Sunken Saint', malachor:'Malachor, the Drowned King', seraphine:'Seraphine Stormwing', boss13:'Captain Rook Stormcrow', boss14:'The Gale Matriarch', boss15:'Zepharion, the Shattered King', trial1:'The First Master', trial2:'The Oathbreaker', trial3:'The Flock', trial4:'The Hollow Priest', trial5:'The Mirror', trial6:'The Dragon\u2019s Shadow', trial7:'The Maw\u2019s Voice' , sisterhollow:'Sister Hollow', crownbearer:'The Crownbearer', boss16:'The Hollow Crown', hollowbrute:'Corrupted Brute', hollowacolyte:'Corrupted Acolyte', hollowwraith:'Throne Wraith', crownfang:'Crownfang Beast', crownguard:'Crown Guard', crownwarden:'Crown Warden', durnak:'Durnak the Damned', pyra:'Pyra, the Ashen Sister', magmor:'Magmor, the Molten Colossus', choir:'Choir of the Damned', vhaldor:'High Priest Vhaldor', seraph:'Seraph the Fallen', pyrematriarch:'The Pyre Matriarch', chainwraith:'The Chainwraith', bellkeeper:'Bellkeeper of Hell', cinderwyrm:'Cinder Wyrm', azgorath:'Azgorath, the Ember Tyrant', boss17:'Kargath, Warden of the Burning Gate', boss18:'Morvain, the Soulrender', boss19:'Azgorath, the Ember Tyrant', boss20:'Karnax, the Flayed King', boss21:'Drakthor, the Ashen Tyrant', boss22:'Yth’garoth, the First Hunger' };
 var SHORT = { rogue:'GRAVEBLADE', swordsman:'IRONHELM', warlock:'FELBOUND', mage:'RUNEWEAVER', boss:'HOLLOW MAW', boss2:'EMBER CROWN', boss3:'PALE TYRANT', warrior:'IRONWARD', druid:'OAKWHISPER', paladin:'DAWNSHIELD', shaman:'STORMCALLER', deathknight:'FELGRAVE', priest:'NIGHTVEIL', boss4:'FEL DEVOURER', witch:'THORNHEX', hunter:'EMBERARROW', boss5:'CINDER LORD', shapeshifter:'WILDCLAW', necromancer:'GRAVECALLER', boss6:'SKELETON KNIGHT', boss7:'LAVA SPIDER', boss8:'TREE GOLEM', boss9:'LICH LORD', lich:'THE LICH', ghoul:'STARVING GHOUL', joker:'WILD CARD', boss10:'LEGIONEER', boss11:'SHADOW WYRM', boss12:'TRUE FORM', aarakocra:'NIGHTTALON', seraphine:'STORMWING', boss13:'STORMCROW', boss14:'GALE MATRIARCH', boss15:'SHATTERED KING', trial1:'FIRST MASTER', trial2:'OATHBREAKER', trial3:'THE FLOCK', trial4:'HOLLOW PRIEST', trial5:'THE MIRROR', trial6:'DRAGON\u2019S SHADOW', trial7:'MAW\u2019S VOICE', sisterhollow:'SISTER HOLLOW', crownbearer:'CROWNBEARER', boss16:'HOLLOW CROWN', hollowbrute:'CORRUPTED BRUTE', hollowacolyte:'CORRUPTED ACOLYTE', hollowwraith:'THRONE WRAITH', crownfang:'CROWNFANG BEAST', crownguard:'CROWN GUARD', crownwarden:'CROWN WARDEN', durnak:'THE DAMNED', pyra:'ASHEN SISTER', magmor:'MOLTEN COLOSSUS', choir:'THE CHOIR', vhaldor:'HIGH PRIEST', seraph:'THE FALLEN', pyrematriarch:'PYRE MATRIARCH', chainwraith:'CHAINWRAITH', bellkeeper:'BELLKEEPER', cinderwyrm:'CINDER WYRM', azgorath:'EMBER TYRANT', boss17:'KARGATH', boss18:'MORVAIN', boss19:'AZGORATH', boss20:'KARNAX', boss21:'DRAKTHOR', boss22:'YTH’GAROTH' };
-var SPECIALS = { rogue:'Shadowstep', swordsman:'Sword Wave', warlock:'Chaos Bolt', mage:'Arcane Missiles', boss:'Soul Rend', boss2:'Cinder Storm', boss3:'Soul Harvest', warrior:'Shield Bash', druid:'Wild Growth', paladin:'Divine Smite', shaman:'Lightning Bolt', deathknight:'Felbrand Wave', priest:'Tendril Grasp', boss4:'Fel Devourer Breath', witch:'Greenflame Potions', hunter:'Flaming Arrows', boss5:'Cinder Wave', shapeshifter:'Entangling Roots', necromancer:'Raise Undead', boss6:'Soulfire Wave', boss7:'Magma Spit', boss8:'Vine Lash', boss9:'Death Coil', lich:'Death Coil', ghoul:'Hungering Shriek', joker:'Wild Draw', boss10:'Fel Ruin', boss11:'Shadow Flame', boss12:'Shadowflame Rend', aarakocra:'Chain Tempest', seraphine:'Gale Burst', boss13:'Cannon Volley', boss14:'Feather Storm', boss15:'Lightning Pillar', sisterhollow:'Shard Choir', crownbearer:'Shardheart Surge', boss16:'Hollow Decree', hollowbrute:'Corruption Slam', hollowacolyte:'Whisper Volley', hollowwraith:'Throne Scream', crownfang:'Crownfang Pounce', crownguard:'Guard\u2019s Decree', crownwarden:'Warden\u2019s Judgment', durnak:'Hellfire Brand', pyra:'Ashen Litany', magmor:'Magma Eruption', choir:'Wail of the Damned', vhaldor:'First Hunger Prayer', seraph:'Wing of Ash', pyrematriarch:'Brood of Embers', chainwraith:'Hooked Chains', bellkeeper:'Toll of Hell', cinderwyrm:'Cinder Breath', azgorath:'Blackflame Wave', boss17:'Ember Roar', boss18:'Soul Cage', boss19:'Blackflame Wave', boss20:'Bloodfire Roar', boss21:'Ash Breath', boss22:'Star-Fire' };
+var SPECIALS = { rogue:'Shadowstep', swordsman:'Sword Wave', warlock:'Chaos Bolt', mage:'Arcane Missiles', boss:'Soul Rend', boss2:'Cinder Storm', boss3:'Soul Harvest', warrior:'Shield Bash', druid:'Wild Growth', paladin:'Divine Smite', shaman:'Lightning Bolt', deathknight:'Felbrand Wave', priest:'Tendril Grasp', boss4:'Fel Devourer Breath', witch:'Greenflame Potions', hunter:'Flaming Arrows', boss5:'Cinder Wave', shapeshifter:'Entangling Roots', necromancer:'Raise Undead', boss6:'Soulfire Wave', boss7:'Magma Spit', boss8:'Vine Lash', boss9:'Death Coil', lich:'Death Coil', ghoul:'Hungering Shriek', joker:'Wild Draw', boss10:'Fel Ruin', boss11:'Shadow Flame', boss12:'Shadowflame Rend', aarakocra:'Chain Tempest', seraphine:'Gale Burst', boss13:'Cannon Volley', boss14:'Feather Storm', boss15:'Lightning Pillar', sisterhollow:'Shard Choir', crownbearer:'Shardheart Surge', boss16:'Hollow Decree', hollowbrute:'Corruption Slam', hollowacolyte:'Whisper Volley', hollowwraith:'Throne Scream', crownfang:'Crownfang Pounce', crownguard:'Guard\u2019s Decree', crownwarden:'Warden\u2019s Judgment', durnak:'Hellfire Brand', pyra:'Ashen Litany', magmor:'Magma Eruption', choir:'Wail Wave', vhaldor:'First Hunger Prayer', seraph:'Wing of Ash', pyrematriarch:'Brood of Embers', chainwraith:'Hooked Chains', bellkeeper:'Toll of Hell', cinderwyrm:'Cinder Breath', azgorath:'Blackflame Wave', boss17:'Ember Roar', boss18:'Soul Cage', boss19:'Blackflame Wave', boss20:'Bloodfire Roar', boss21:'Ash Breath', boss22:'Star-Fire' };
 var HEAVIES = { rogue:'Venom Lunge', swordsman:'Moonfall Cleave', warlock:'Fel Nova', mage:'Arcane Explosion', boss:'Maw Slam', boss2:'Solar Crash', boss3:'Grave Pulse', warrior:'Earthshaker', druid:'Thorn Lash', paladin:'Judgment', shaman:'Thunder Crash', deathknight:'Felbrand Cleave', priest:'Void Tendrils', boss4:'Fel Maw Slam', witch:'Briar Eruption', hunter:'Piercing Shot', boss5:'Cinder Slam', shapeshifter:'Bear Maul', necromancer:'Grave Eruption', boss6:'Executioner Slam', boss7:'Magma Slam', boss8:'Root Slam', boss9:'Soul Nova', lich:'Soul Nova', ghoul:'Bone Rake', joker:'Full House', boss10:'World Breaker', boss11:'Tail Swipe', boss12:'Worldsplitter', aarakocra:'Chain Lash', seraphine:'Tempest Dive', boss13:'Cutlass Whirlwind', boss14:'Gale Screech', boss15:'Thunderclap Slam', sisterhollow:'Hollow Psalm', crownbearer:'Crownfall Cleave', boss16:'Crown Tendrils', hollowbrute:'Maul of the Crown', hollowacolyte:'Hollow Hex', hollowwraith:'Soul Rend', crownfang:'Rending Bite', crownguard:'Halberd Crash', crownwarden:'Shield Slam', durnak:'Damnation Cleave', pyra:'Firebomb', magmor:'Colossus Slam', choir:'Soul Claw', vhaldor:'Burning Sermon', seraph:'Fallen Judgment', pyrematriarch:'Pyre Birth', chainwraith:'Chain Pull', bellkeeper:'Bell Toll', cinderwyrm:'Tail Swipe', azgorath:'Ember Cleave', boss17:'Gate Slam', boss18:'Soul Lash', boss19:'Ember Cleave', boss20:'Chain Snare', boss21:'Tail Swipe', boss22:'Void Claws' };
 var LIGHT_LABELS = { rogue:'Light dagger combo attack', swordsman:'Light sword combo attack', warlock:'Shadow Bolt fast spell attack', mage:'Arcane Blast fast spell attack', boss:'Claw swipe attack', boss2:'Ember claw attack', boss3:'Bone rake attack', warrior:'Shield and sword combo', druid:'Nature Bolt spell attack', paladin:'Holy strike combo', shaman:'Storm jolt spell attack', deathknight:'Flaming green runeblade combo', priest:'Mind Lash tendril spell attack', boss4:'Fel claw swipe attack', witch:'Thorn Shot fast attack', hunter:'Quick Shot arrow attack', boss5:'Flaming greatsword combo', shapeshifter:'Panther claw fast attack', necromancer:'Dark Shadowbolt fast spell attack', boss6:'Flaming red greatsword combo', boss7:'Lava fang strike attack', boss8:'Branch and vine swipe attack', boss9:'Death Bolt dark spell attack', lich:'Death Bolt dark spell attack', ghoul:'Starving claw rake attack', joker:'Thrown playing card attack', boss10:'Black iron axe combo', boss11:'Dragon claw and bite combo', boss12:'Shadow-flame blade combo', aarakocra:'Twin flaming purple dagger combo', seraphine:'Storm Lance fast attack', boss13:'Cutlass combo attack', boss14:'Talon rake attack', boss15:'Storm giant fist combo', sisterhollow:'Shard Whisper bolt attack', crownbearer:'Crown greatsword combo', boss16:'Horn and tendril rake attack', hollowbrute:'Corrupted claw combo', hollowacolyte:'Shard whisper bolt attack', hollowwraith:'Wraith claw attack', crownfang:'Crownfang bite combo', crownguard:'Halberd combo', crownwarden:'Spear and shield combo', durnak:'Fire-trail damned sword combo', pyra:'Burning censer flail combo', magmor:'Molten fist combo', choir:'Ghost claw attack', vhaldor:'Void-fire bolt attack', seraph:'Blackflame spear combo', pyrematriarch:'Ember claw combo', chainwraith:'Hook and chain combo', bellkeeper:'Bell-clapper slam combo', cinderwyrm:'Ash claw and bite combo', azgorath:'Blue-black hellfire greatsword combo', boss17:'Flaming maul combo', boss18:'Soul-chain lash attack', boss19:'Blue-black hellfire greatsword combo', boss20:'Flayed claw and blade combo', boss21:'Ash dragon claw and bite', boss22:'Frozen void claw attack' };
 var ROSTER_BASE = ['rogue','swordsman','warlock','mage','warrior','druid'];
@@ -3215,7 +3215,8 @@ var game = {
   mode:'menu', round:1, winsP:0, winsE:0, timer:99,
   introT:0, endT:0, banner:'', bannerT:0, shake:0, hitstop:0, time:0, paused:false,
   battle:1, campaign:1, lastWon:false, lootPending:false, dropT:10,
-  flashT:0, flashA:0, flashColor:'#ffffff', bossIntro:null
+  flashT:0, flashA:0, flashColor:'#ffffff', bossIntro:null,
+  choirWailReadyAt:0 // shared Choir wail gate: one ghost wails, then 8s of quiet
 };
 game.campaign = campaignReturn.campaign;
 game.battle = campaignReturn.battle;
@@ -3237,6 +3238,7 @@ function resetFighters(){
   enemy2 = null;
   enemy3 = null;
   game.crackP = 0; game.flameP = 0;
+  game.choirWailReadyAt = 0;
   // Carried loot applies to you; dungeon wounds persist between chambers.
   var gearStats = (dungeonMode || raidMode || trialsMode) ? dungeonGearStats(playerKind) : {health:0,damage:0,defense:0,speed:0,energy:0};
   player.gearStats = gearStats;
@@ -5095,6 +5097,18 @@ function hellAttack(f, opp, type, opts, dmgScale, cdScale, isAI){
       if(!isAI) addFloater(f.x, f.y-230, 'Need 40 energy', '#ffd76a', 19);
       return true;
     }
+    if(kind === 'choir' && !finish){
+      /* The Choir shares one wail: only one ghost screams at a time,
+         with at least 8 seconds between Wail Waves. A ghost whose
+         wail is still gated keeps its energy and throws its usual
+         drain bolt instead, so the three can never chain wails. */
+      var wailWait = (game.choirWailReadyAt || 0) - game.time;
+      var wailFlying = projectiles && projectiles.some(function(pr){ return pr.kind === 'wail'; });
+      if(wailWait > 0 || wailFlying){
+        if(isAI) f.specialCd = Math.max(f.specialCd || 0, Math.min(Math.max(wailWait, 0.4), 0.9));
+        return hellAttack(f, opp, 'light', opts, dmgScale, cdScale, isAI);
+      }
+    }
     f.energy -= finish ? 100 : 40;
     if(isAI) f.specialCd = finish ? 4.2 : 2.9;
     if(finish){
@@ -5127,14 +5141,32 @@ function hellAttack(f, opp, type, opts, dmgScale, cdScale, isAI){
       f.attackCd = 0.95 * cdScale;
       return true;
     }
-    if(kind === 'magmor' || kind === 'choir' || kind === 'boss17'){
-      // Magma Eruption / Wail of the Damned / Ember Roar: the ground answers.
+    if(kind === 'choir'){
+      /* WAIL WAVE: one ghost draws breath — the floater, ring and
+         gathering wisps telegraph it — then a visible scream wave
+         rolls across the arena at chest height (see resolveAttackHit).
+         It can be jumped, dodged or blocked, and on a hit it only
+         deals damage: it never roots, stuns or holds the player.
+         Casting it closes the shared gate for a full 8 seconds. */
+      game.choirWailReadyAt = game.time + 8;
+      sfx.soul();
+      burst(f.x + face*44, f.y-168, col, 20, 240);
+      burst(f.x + face*44, f.y-168, '#f0f9ff', 10, 170);
+      addRing(f.x + face*40, f.y-150, col, 86);
+      announce('A ghost of the Choir winds up a Wail Wave — jump, dodge or block it.');
+      f.attack = {type:'special', variant:'wailwave', t:0, dur:0.92,
+        hits:[{at:0.55,dmg:11*dmgScale}], hitIndex:0, range:0, combo:2,
+        color:col, knock:320};
+      f.attackCd = 1.05 * cdScale;
+      return true;
+    }
+    if(kind === 'magmor' || kind === 'boss17'){
+      // Magma Eruption / Ember Roar: the ground answers.
       sfx.roar(); sfx.fire();
       if(!reducedMotion) game.shake = Math.max(game.shake, 5);
       [-110,0,110].forEach(function(off,i){
         strikes.push({x:clamp(opp.x+off,60,W-60), from:f, dmg:9*dmgScale, t:0,
-                      delay:0.44+i*0.18, struck:false, variant:'doom', color:col, knock:400,
-                      root:kind==='choir'});
+                      delay:0.44+i*0.18, struck:false, variant:'doom', color:col, knock:400});
       });
       f.attack = {type:'special', variant:'helleruption', t:0, dur:0.74, hits:[], hitIndex:0,
                   range:0, combo:2, color:col, knock:400};
@@ -5177,9 +5209,22 @@ function hellAttack(f, opp, type, opts, dmgScale, cdScale, isAI){
       f.attackCd = 0.98 * cdScale;
       return true;
     }
-    if(kind === 'boss20' || kind === 'choir'){
-      // Chain Snare / Soul Claw scream: chains and screams root the foe.
-      addFloater(f.x, f.y-(big?286:246), HEAVIES[kind].toUpperCase(), col, 19);
+    if(kind === 'choir'){
+      /* Soul Claw: a plain raking claw swipe. No root, no hold —
+         step out of its reach, dodge or block it like any claw. */
+      addFloater(f.x, f.y-246, HEAVIES[kind].toUpperCase(), col, 19);
+      sfx.claw(); sfx.soul();
+      f.vx = face * (dist > 150 ? 360 : 170);
+      addTrail(f.x + face*62, f.y-128, face, col, 'claw', 1.25);
+      f.attack = {type:'heavy', variant:'hellclaw', t:0, dur:0.58,
+        hits:[{at:0.26,dmg:10.5*dmgScale}], hitIndex:0, range:198, combo:2,
+        color:col, knock:380};
+      f.attackCd = 0.95 * cdScale;
+      return true;
+    }
+    if(kind === 'boss20'){
+      // Chain Snare: Karnax's chains root the foe.
+      addFloater(f.x, f.y-286, HEAVIES[kind].toUpperCase(), col, 19);
       sfx.tendril(); sfx.roar();
       strikes.push({x:clamp(opp.x,60,W-60), from:f, dmg:8.5*dmgScale, t:0, delay:0.44,
                     struck:false, variant:'tendril', color:col, knock:80, root:true});
@@ -6472,6 +6517,22 @@ function resolveAttackHit(f, opp, hit){
     f.facing = opp.x >= f.x ? 1 : -1;
     burst(f.x, f.y-90, '#c9b8ff', 16, 240);
     addTrail(f.x + f.facing*46, f.y-118, f.facing, '#a78bfa', 'cross', 1.1);
+  }
+  if(a.variant === 'wailwave'){
+    /* The Wail Wave leaves the ghost's mouth as a real projectile at
+       chest height, slow enough to read: jump over it, dodge through
+       it or block it. A hit deals damage and knockback only — no
+       root, stun or hold is attached to it anywhere. */
+    projectiles.push({x:f.x + f.facing*54, y:GROUND-105, vx:f.facing*430, vy:0,
+                      dmg:hit.dmg, t:0, from:f, aiReacted:false, size:1.15,
+                      kind:'wail', color:a.color, knock:a.knock, hurtT:0.22,
+                      noEnergy:true});
+    burst(f.x + f.facing*54, GROUND-105, a.color, 18, 260);
+    burst(f.x + f.facing*54, GROUND-105, '#f0f9ff', 10, 190);
+    addRing(f.x + f.facing*46, GROUND-105, a.color, 92);
+    sfx.roar(); sfx.soul();
+    if(!reducedMotion) game.shake = Math.max(game.shake, 4);
+    return;
   }
   if(a.variant === 'shardbolt' || a.variant === 'shardfan'){
     var shardVy = a.variant === 'shardfan' ? (a.hitIndex - 2) * 72 : 0;
@@ -10139,7 +10200,7 @@ function finishRoundTransition(){
             : foe === 'durnak' ? 'Block the Damnation Cleave, jump his Hellfire Brand wave, then punish — beat him to unlock Durnak the Damned.'
             : foe === 'pyra' ? 'Keep moving as her firebombs erupt, jump the Ashen Litany, and close in — beat her to unlock Pyra, the Ashen Sister.'
             : foe === 'magmor' ? 'Dodge the magma eruptions and punish his slow molten fists.'
-            : foe === 'choir' ? 'Three ghosts at once: keep them on the same side, jump their wail so it cannot root you, and fell them one by one.'
+            : foe === 'choir' ? 'Three ghosts at once: keep them on the same side, jump, dodge or block the Wail Wave when one ghost screams, and fell them one by one.'
             : foe === 'vhaldor' ? 'Jump his void-fire bolts and dodge the Burning Sermon — beat him to unlock High Priest Vhaldor.'
             : foe === 'seraph' ? 'Block Fallen Judgment, jump the Wing of Ash wave — beat him to unlock Seraph the Fallen.'
             : foe === 'pyrematriarch' ? 'Kill her ember imps quickly, dodge the Pyre Birth — beat her to unlock the Pyre Matriarch.'
@@ -22811,6 +22872,35 @@ function draw(){
       ctx.fillText(pr.suit || '\u2660', -6, -11);
       ctx.restore();
       ctx.shadowBlur = 0;
+    } else if(pr.kind === 'wail'){
+      /* The Choir's Wail Wave: layered pale scream arcs rolling
+         forward, bright enough to read across the whole arena. */
+      var wq = 1 + Math.sin(game.time*24)*0.07;
+      ctx.shadowColor = '#7dd3fc'; ctx.shadowBlur = 24;
+      for(var wi2=3; wi2>=0; wi2--){
+        var wr = (16 + wi2*15) * wq;
+        ctx.globalAlpha = 0.92 - wi2*0.17;
+        ctx.strokeStyle = wi2 === 0 ? '#ffffff' : (wi2 === 1 ? '#e0f2fe' : (wi2 === 2 ? '#bae6fd' : '#7dd3fc'));
+        ctx.lineWidth = 7 - wi2;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(-8, 0, wr, -1.08, 1.08); ctx.stroke();
+      }
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+      // the screaming mouth at the heart of the wave
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath(); ctx.ellipse(-6, 0, 7, 11*wq, 0, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = '#f0f9ff'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.ellipse(-6, 0, 7, 11*wq, 0, 0, Math.PI*2); ctx.stroke();
+      // ghostly wisps trailing behind the arcs
+      ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 3; ctx.globalAlpha = 0.7;
+      for(var wt=0; wt<3; wt++){
+        var wy = (wt-1)*24 + Math.sin(game.time*9 + wt*2.2)*5;
+        ctx.beginPath();
+        ctx.moveTo(-18, wy);
+        ctx.quadraticCurveTo(-44, wy*1.25, -68, wy*0.7);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
     } else if(pr.kind === 'shriek'){
       // a screaming cone of grave air: layered expanding arcs
       var sq = 1 + Math.sin(game.time*26)*0.06;
