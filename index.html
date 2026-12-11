@@ -8720,7 +8720,12 @@ function startRound(){
   setMusicWanted(true);
   updateCharacterUI();
   if(isBossBattle()){
-    var bk = chapterBossKind();
+    /* Stage the intro for the foe actually standing in the arena,
+       not the chapter's final boss: Chapter 20's gate duel is a boss
+       battle, but its foe is the Frozen Gate Warden — chapterBossKind()
+       would name Kharos and give the Warden Kharos's banner, subtitles
+       and voice. enemyKind() is the chapter boss everywhere else. */
+    var bk = enemyKind();
     var prof = bossIntroProfile(bk);
     /* Stage the cutscene for every boss: hero at the arena's edge,
        the boss making its entrance across the arena, its intro line
