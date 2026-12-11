@@ -7340,11 +7340,11 @@ function startButtonLabel(){
     return game.lastWon ? 'Face ' + hollowStage().label
                         : 'Retry ' + hollowStage().label;
   }
+  if(game.justUnlockedSection3) return 'Step Through the Frozen Tear';
   if(isHellChapter()){
     return game.lastWon ? 'Face ' + hellStage().label
                         : 'Retry ' + hellStage().label;
   }
-  if(game.justUnlockedSection3) return 'Step Through the Frozen Tear';
   if(isFrozenChapter()){
     if(game.campaign === 20 && game.battle === 1)
       return game.lastWon ? 'Face the Frozen Gate Warden — Kha’zir Alone' : 'Retry the Gate Duel — Kha’zir Alone';
@@ -9184,6 +9184,7 @@ function offerLoot(){
             '. Pick your fighter and go again.');
       announce(item.name + ' claimed for later battles.');
       persistGame();
+      updateSectionPicker();
       sfx.pickup();
       burst(player.x, player.y-120, '#ffd76a', 26, 300);
       updateLootBar();
@@ -9322,8 +9323,16 @@ try{
    shares fragments; Kha'zir vows to find how to stop the
    destruction. The memory fades, the player drops the Tear,
    stunned — and the dropped Tear unfolds into the portal to the
-   frozen wasteland. Skip is locked until the memory fades, every
-   time. About 150 seconds: the voices are deep, slow and measured,
+   frozen wasteland. The scene does not end there: once Kha'zir's
+   portal line has finished, he steps up beside you and you walk
+   through the portal and vanish; he follows — his first time
+   through too. The scene cuts to the frozen wasteland, the portal
+   tears open there, and you walk out into Section 3 with Kha'zir
+   coming through behind you, a fellow stranger in Kharos's dead
+   world. The portal folds shut and Chapter 16 begins as one
+   continuous moment. Skip is locked until you have walked out on
+   the other side, every time. About 166 seconds: the voices are
+   deep, slow and measured,
    every sentence ends with its last word allowed to finish and
    decay, and about a second of breathing room sits between each
    sentence and each speaker, so the memory unfolds unhurried.
@@ -9358,7 +9367,7 @@ function fbPulse(t, at, width){ var u = 1 - Math.abs(t - at) / width; return u <
    the memory fades, the portal line, the end. */
 var FLASH_TIME_ANCHORS = [
   [0, 0], [59.5, 59.5], [64.9, 63.8], [92.4, 92], [112.2, 109.5],
-  [128.2, 123.5], [134.2, 129.5], [149.5, 142]
+  [128.2, 123.5], [134.2, 129.5], [149.5, 142], [165.7, 158.2]
 ];
 function flashSceneTime(rt){
   var a = FLASH_TIME_ANCHORS;
@@ -9559,7 +9568,7 @@ function startFlashback(){
   });
   if(perfLevel < 1){ perfLevel = 1; ctx.shadowBlur = ctx.shadowBlur; }
   bgCacheTime = game.time + 100000; // the arena stops repainting underneath
-  flashback = { t: 0, endAt: 149.5, fadeAt: 128.2, skipAt: 147.4, fired: {}, motes: [] }; // real seconds; see flashSceneTime
+  flashback = { t: 0, endAt: 165.7, fadeAt: 128.2, skipAt: 160.8, fired: {}, motes: [] }; // real seconds; see flashSceneTime
   flashNyx = makeFighter('rogue', 120, 1); flashNyx.y = GROUND;
   flashCrown = makeFighter('boss16', 625, -1); flashCrown.y = -260;
   flashVex = makeFighter('boss', 920, -1); flashVex.y = GROUND;
@@ -9593,7 +9602,14 @@ function flashbackCaption(t){
   if(t < 92) return 'The Scroll of Unbound Death.';
   if(t < 123.5) return '';
   if(t < 127.5) return 'The memory fades…';
-  return 'The Frozen Tear unfolds — a portal to the frozen wasteland.';
+  if(t < 142) return 'The Frozen Tear unfolds — a portal to the frozen wasteland.';
+  if(t < 143.4) return 'Nighttalon steps up beside you.';
+  if(t < 145.9) return 'You walk through the Frozen Tear.';
+  if(t < 148.7) return 'Kha’zir follows — his first time through, too.';
+  if(t < 150.3) return 'The Frozen Wasteland. The portal tears open.';
+  if(t < 153.3) return 'You walk out into Kharos’s dead world.';
+  if(t < 154.9) return 'Kha’zir comes through behind you — a stranger here, like you.';
+  return 'Section 3 — The Frozen Wasteland. Chain 2: Kharos, the Winter Tyrant.';
 }
 
 /* One pure pose function for the whole scene: every position and
@@ -9601,6 +9617,7 @@ function flashbackCaption(t){
    disagree and nothing drifts. */
 function flashPose(t){
   var p = {};
+  p.playerA = 1; p.khazirPresentA = 0; p.wasteland = 0;
   p.memoryA = t < 8 ? 0 : t < 11.5 ? fbSeg(t, 8, 11.5)
     : t < 123.5 ? 1 : t < 127.5 ? 1 - fbSeg(t, 123.5, 127.5) : 0;
   /* --- the player in the First Throne --- */
@@ -9718,6 +9735,69 @@ function flashPose(t){
   p.scrollOpen = fbSeg(t, 85.2, 87.2);
   p.scrollFlare = fbSeg(t, 87.2, 88.6) * (1 - fbSeg(t, 90.6, 92.4));
   p.scrollA = fbSeg(t, 83.4, 84) * (1 - fbSeg(t, 91.2, 92.6));
+  /* --- the walk-through: into the portal, out into Section 3 ---
+     After Kha'zir's portal line the present-day Nighttalon steps up
+     beside you, you walk into the Tear portal and vanish, he
+     follows you through — he has never been to that world either —
+     the scene cuts to the Ruined Gate in the frozen wasteland, the
+     portal tears open there, and you both walk out into it. */
+  if(t >= 142){
+    p.memoryA = 0;
+    p.playerKneel = 0; p.playerBow = 0;
+    p.khazirPresentA = 1;
+    p.khazirY = GROUND; p.khazirFly = 0; p.khazirKneel = 0;
+    p.khazirBow = 0; p.khazirFacing = 1;
+    if(t < 148.7){
+      /* the First Throne side: portal at x=440 */
+      p.tearX = 440; p.portalP = 1;
+      var khIn = fbSeg(t, 142.2, 144.2);
+      p.khazirX = fbLerp(96, 268, khIn);
+      p.khazirMoving = (t > 142.2 && t < 144.2) ? 1 : 0;
+      p.khazirLookUp = fbSeg(t, 144.2, 145.2);
+      if(t >= 144.8){           // he follows you through
+        p.khazirX = fbLerp(268, 468, fbSeg(t, 144.8, 148.0));
+        p.khazirMoving = t < 148.0 ? 1 : 0;
+        p.khazirLookUp = 1 - fbSeg(t, 144.8, 145.8);
+      }
+      p.khazirPresentA = 1 - fbSeg(t, 147.2, 148.0);
+      if(t < 143.4){
+        p.playerX = 348; p.playerMoving = 0; p.playerA = 1;
+        p.playerLookUp = 1;
+      } else {                  // you walk in and vanish
+        p.playerX = fbLerp(348, 468, fbSeg(t, 143.4, 145.9));
+        p.playerMoving = t < 145.9 ? 1 : 0;
+        p.playerA = 1 - fbSeg(t, 145.1, 145.9);
+        p.playerLookUp = 1 - fbSeg(t, 143.4, 144.4);
+      }
+    } else {
+      /* the wasteland side: the Ruined Gate, portal at x=300 */
+      p.wasteland = 1;
+      p.tearX = 300;
+      p.portalP = fbSeg(t, 148.7, 150.3) * (1 - fbSeg(t, 154.9, 156.3));
+      if(t < 150.3){            // empty ruins, the portal tearing open
+        p.playerX = 300; p.playerMoving = 0; p.playerA = 0;
+        p.playerLookUp = 0;
+        p.khazirX = 300; p.khazirMoving = 0; p.khazirPresentA = 0;
+        p.khazirLookUp = 0;
+      } else {                  // you walk out into the new section
+        p.playerX = fbLerp(300, 492, fbSeg(t, 150.3, 153.3));
+        p.playerMoving = t < 153.3 ? 1 : 0;
+        p.playerA = fbSeg(t, 150.3, 151.5);
+        p.playerLookUp = fbSeg(t, 153.3, 154.5) *
+          (1 - 0.3 * fbSeg(t, 156.3, 158.2));
+        if(t < 151.9){
+          p.khazirX = 300; p.khazirMoving = 0; p.khazirPresentA = 0;
+          p.khazirLookUp = 0;
+        } else {                // Kha'zir comes through behind you
+          p.khazirX = fbLerp(300, 404, fbSeg(t, 151.9, 154.7));
+          p.khazirMoving = t < 154.7 ? 1 : 0;
+          p.khazirPresentA = fbSeg(t, 151.9, 153.1);
+          p.khazirLookUp = fbSeg(t, 154.7, 155.9) *
+            (1 - 0.3 * fbSeg(t, 156.3, 158.2));
+        }
+      }
+    }
+  }
   /* --- camera: slow pushes and pans between the beats --- */
   var keys = [
     [0, 1.00, 440, 330], [8, 1.10, 440, 360], [11.5, 1.02, 420, 320],
@@ -9725,7 +9805,10 @@ function flashPose(t){
     [40.5, 1.08, 480, 310], [50, 1.12, 520, 305], [56.5, 1.10, 400, 320],
     [63.8, 1.16, 300, 335], [73.5, 1.04, 360, 325], [83, 1.14, 330, 340],
     [92, 1.17, 310, 345], [108, 1.12, 340, 335], [118, 1.08, 400, 320],
-    [127.5, 1.06, 440, 335], [142, 1.12, 440, 325]
+    [127.5, 1.06, 440, 335], [142, 1.12, 440, 325],
+    [146, 1.14, 448, 322], [148.7, 1.10, 440, 325],
+    [148.8, 1.02, 400, 320], [153.3, 1.08, 420, 322],
+    [158.2, 1.10, 440, 320]
   ];
   var cam = keys[keys.length - 1];
   for(var i = 0; i < keys.length - 1; i++){
@@ -9792,6 +9875,7 @@ function updateFlashback(dt){
   var voiceOn = (rt >= 59.5 && rt < 64.4) || (rt >= 92.4 && rt < 111.6) ||
     (rt >= 112.2 && rt < 127.6) || (rt >= 134.2 && rt < 147.6);
   if(rt >= 56.5 && rt < 74.4) setFlashDroneLevel(0.0001, 1.4);
+  else if(rt >= 149.5) setFlashDroneLevel(0.62, 1.2); // the walk-through
   else if(p.scrollFlare > 0.4) setFlashDroneLevel(0.8, 0.7);
   else setFlashDroneLevel(voiceOn ? 0.20 : 0.55, voiceOn ? 0.35 : 1.1);
   /* one-shot beats: voices, sounds, announcements */
@@ -9854,16 +9938,60 @@ function updateFlashback(dt){
     announce('You are back in the First Throne. The Frozen Tear slips from your hand — and where it lands, it unfolds into a portal of black ice.');
   });
   at('openVoice', 129.5, function(){ playBossVoice('khazir', 'open'); });
+  /* --- the walk-through beats (no new voice lines) --- */
+  at('khazirStepsUp', 142.2, function(){
+    announce('Kha’zir Nighttalon steps up beside you before the portal. He has never been through it either — whatever waits beyond it is a mystery to him too.');
+  });
+  at('walkIn', 143.4, function(){
+    announce('You walk into the Frozen Tear portal — and vanish.');
+  });
+  at('vanish', 145.9, function(){
+    sfx.arcane();
+    burst(440, GROUND - 132, '#7dd3fc', 26, 300);
+    burst(440, GROUND - 132, '#e0f2fe', 16, 220);
+    addRing(440, GROUND - 8, '#38bdf8', 110);
+  });
+  at('khazirThrough', 148.0, function(){
+    sfx.arcane();
+    burst(440, GROUND - 132, '#7dd3fc', 20, 260);
+    announce('Kha’zir follows you through the portal, his first time through.');
+  });
+  at('wastelandCut', 148.7, function(){
+    /* The scene cuts to the frozen wasteland: the Ruined Gate,
+       destroyed ruins and frozen crowds under a dead sky. */
+    arenaKind = 'ruinedgate';
+    bgCacheKey = '';
+    sfx.arcane(); flashBell(73.42, 0.06);
+    screenFlash('#dbeafe', 0.35);
+    if(!reducedMotion) game.shake = Math.max(game.shake, 4);
+    burst(300, GROUND - 132, '#7dd3fc', 30, 320);
+    burst(300, GROUND - 132, '#0c1a2e', 16, 240);
+    addRing(300, GROUND - 8, '#38bdf8', 130);
+    announce('The Frozen Wasteland — Kharos’s ruined, frozen world. The portal tears open in the snow before the Ruined Gate.');
+  });
+  at('walkOut', 150.3, function(){
+    announce('You walk out of the portal into Section 3.');
+  });
+  at('khazirOut', 154.7, function(){
+    announce('Kha’zir comes through behind you and looks over the ruins — seeing this world for real for the first time, a stranger here like you.');
+  });
+  at('portalClose', 156.3, function(){
+    sfx.arcane();
+    burst(300, GROUND - 90, '#bae6fd', 18, 220);
+    addRing(300, GROUND - 8, '#7dd3fc', 90);
+    announce('The portal folds shut behind you. There is no way back but forward — Section 3, The Frozen Wasteland, Chain 2: Kharos, the Winter Tyrant.');
+  });
   if(rt >= cs.endAt) finishFlashback();
 }
 function skipFlashback(){
   var cs = flashback;
   if(!cs) return;
-  /* Locked until Kha'zir's portal line has finished: the whole
-     memory — the forging, the leashing, the smiting, the scroll,
-     the vow — and the words over the open portal play in full,
-     every time. Only then does a tap move on, so nothing can cut
-     the line off mid-word. */
+  /* Locked until you have walked out of the portal on the
+     wasteland side: the whole memory — the forging, the leashing,
+     the smiting, the scroll, the vow — the words over the open
+     portal, and the walk through it play in full, every time, so
+     nothing can cut the line off mid-word or skip the arrival in
+     Section 3. Only then does a tap move on, like the hell portal. */
   if(cs.t >= cs.skipAt) finishFlashback();
 }
 function finishFlashback(){
@@ -9873,15 +10001,21 @@ function finishFlashback(){
   flashNyx = null; flashCrown = null; flashVex = null; flashKhazir = null;
   flashArt = null; flashVoicePreload = [];
   bgCacheTime = -1; // the arena may repaint again
-  /* The portal stands open: Section 3 — The Frozen Wasteland —
-     unlocks, and the start button steps through the Tear. */
+  /* You are through the portal and standing in the wasteland:
+     Section 3 — The Frozen Wasteland — unlocks for good, saved on
+     this device and reachable from the section picker from now on,
+     and the arrival leads straight into the section's opening —
+     Kha'zir's narration and Chapter 16 — as one continuous moment.
+     finishRoundTransition banks Yth'garoth's XP and gold first;
+     the tearArrival flag diverts its victory overlay into the
+     Section 3 start instead of offering a step-through button. */
   flashbackSeen = true;
   section3Unlocked = true;
   game.justUnlockedSection3 = true;
+  game.tearArrival = true;
   if(player){ player.kneel = 0; player.lookUp = 0; player.portalAlpha = 1; player.moving = 0; }
   updateSectionPicker();
   persistGame();
-  announce('Section 3 unlocked — The Frozen Wasteland, Chain 2. Step through the Frozen Tear portal, or choose it in the section picker.');
   finishRoundTransition();
 }
 
@@ -10178,11 +10312,13 @@ function drawFlashback(){
     ctx.globalAlpha = 1 - p.memoryA;
     if(bgCanvas && bgCanvas.width) ctx.drawImage(bgCanvas, 0, 0);
     else { ctx.fillStyle = '#14100e'; ctx.fillRect(0, 0, W, H); }
-    ctx.fillStyle = 'rgba(8,6,10,0.35)';
+    ctx.fillStyle = p.wasteland ? 'rgba(4,10,20,0.30)' : 'rgba(8,6,10,0.35)';
     ctx.fillRect(0, 0, W, H);
-    flashDrawFighter(player, p.playerBow, 0.20 * p.playerKneel, 1);
+    if(p.khazirPresentA > 0.003)
+      flashDrawFighter(flashKhazir, p.khazirBow, 0, p.khazirPresentA);
+    flashDrawFighter(player, p.playerBow, 0.20 * p.playerKneel, p.playerA);
     flashDrawTear(p, t, 1);
-    flashAsh(t, 0.8, false);
+    flashAsh(t, 0.8, !!p.wasteland);
     ctx.restore();
   }
   /* --- the memory --- */
@@ -10343,7 +10479,8 @@ function drawFlashback(){
     ctx.restore();
   }
   /* dissolve bloom: the Tear's cold light swallowing the world */
-  var bloom = fbPulse(t, 9.8, 1.9) + fbPulse(t, 125.5, 2.1) * 0.7;
+  var bloom = fbPulse(t, 9.8, 1.9) + fbPulse(t, 125.5, 2.1) * 0.7 +
+    fbPulse(t, 148.7, 0.9) * 0.8;
   if(bloom > 0.003){
     flashGlow(flashArt.glowBlue, W / 2, H / 2, 620, clamp(bloom, 0, 1) * 0.85);
     ctx.save();
@@ -12598,8 +12735,8 @@ function finishRoundTransition(){
         overlayTitle.textContent = 'Chain 1 Broken — Yth’garoth Falls';
         overlayText.textContent = 'Your ' + NAMES[playerKind] + ' defeats Yth’garoth, the First Hunger — Chain 1, the first and weakest of the seven. ' +
           'In the ashes of the First Throne you found the Frozen Tear, and it pulled you into Nyx’s memory: the chains being built, the bosses being taken, the unseen hand that smote him down, and Nighttalon raising him with the Scroll of Unbound Death. Six chains remain, each stronger than the last. ' +
-          'The dropped Tear stands open as a portal of black ice. Claim your loot, then step through it into Section 3 — The Frozen Wasteland, Chain 2: Kharos, the Winter Tyrant, and the ruins of the world he froze. Chapter 15 remains here whenever you want to face the Ancient One again.';
-        shardAnnounce = ' Chain 1 is broken. The Frozen Tear portal stands open — Section 3 unlocked.';
+          'The dropped Tear unfolded into a portal of black ice, and you walked through it into Section 3 — The Frozen Wasteland, Chain 2: Kharos, the Winter Tyrant, and the ruins of the world he froze — with Kha’zir coming through behind you, a stranger there like you. Chapter 15 remains here whenever you want to face the Ancient One again.';
+        shardAnnounce = ' Chain 1 is broken. You walked through the Frozen Tear — Section 3 unlocked.';
       } else if(slain === 'gatewarden'){
         overlayTitle.textContent = 'The Frozen Gate Is Cut Open';
         overlayText.textContent = 'Kha’zir Nighttalon’s Chain Lash tears the Frozen Gate Warden apart and cuts the gate of black ice wide. Beyond it: the Ruinous Colosseum, dead banners, frozen crowds in the stands, a pale frozen sun — and Kharos, the Winter Tyrant, on his frozen throne. Claim your loot, then face Chain 2 itself. One round decides it.';
@@ -12760,6 +12897,28 @@ function finishRoundTransition(){
       // Losing does not advance the campaign — retry the same battle.
     }
     if(rewardLine) overlayText.textContent += rewardLine;
+    if(game.tearArrival){
+      /* Through the Frozen Tear and standing in the wasteland with
+         Kha'zir: no victory overlay, no step-through button to
+         hunt for — the rewards above are banked, and Section 3
+         begins now, Kha'zir's narration and Chapter 16, exactly
+         as stepping through always led. The section stays unlocked
+         in the picker afterwards, progress saved on the device. */
+      game.tearArrival = false;
+      game.justUnlockedSection3 = false;
+      game.lootPending = false;
+      overlay.hidden = true;
+      document.getElementById('lootPick').hidden = true;
+      startBtn.disabled = false;
+      persistGame();
+      chooseSection(3);
+      startMatch();
+      persistGame();
+      updateSectionPicker();
+      announce('Section 3 unlocked — The Frozen Wasteland, Chain 2. You and Kha’zir stand before the Ruined Gate in Kharos’s dead world. ' +
+        chapterTitle() + ' begins against ' + campaignFoeLabel() + '.' + rewardLine);
+      return;
+    }
     offerLoot();
     overlay.hidden = false;
     overlay.scrollTop = 0;
